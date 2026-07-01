@@ -17,7 +17,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Resolve version
         id: upstream
@@ -63,7 +63,7 @@ jobs:
 
       - name: Check out operator repo at release tag
         if: steps.upstream.outputs.version != steps.current.outputs.appVersion || steps.upstream.outputs.version != steps.current.outputs.agentImage
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: kubeswarm/kubeswarm
           ref: v${{ steps.upstream.outputs.version }}
